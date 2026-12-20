@@ -298,6 +298,11 @@ import {
   sidebarFolderRowId,
 } from "./sidebar/SidebarProjectFolderHeader";
 import {
+  SidebarFolderWorkingIndicator,
+  SidebarWorkingProjectLabel,
+  scrollToWorkingProject,
+} from "./sidebar/SidebarProjectWorking";
+import {
   SidebarDragBoundary,
   SidebarSectionHeader,
   SidebarSectionPlaceholder,
@@ -549,9 +554,7 @@ function useSidebarThreads(input: {
     keepEmptyFolders: keepEmpty,
   } = input;
   const shelfRouteThreadKey = routeRowThreadKey === departingThreadKey ? null : routeRowThreadKey;
-  // Folders already separate the work, so boring mode has no Working shelf.
-  const workingShelfEnabled =
-    useClientSettings((s) => s.sidebarWorkingShelfEnabled) && folderGroups === null;
+  const workingShelfEnabled = useClientSettings((s) => s.sidebarWorkingShelfEnabled);
   const inboxReturnsVersion = useSyncExternalStore(
     inboxReturns.subscribe,
     inboxReturns.getSnapshot,
@@ -612,8 +615,26 @@ function useSidebarThreads(input: {
     expanded: settledShelfExpanded,
     visibleCount: settledVisibleCount,
   });
+  // Boring mode lists Working by project in folder order, after any thread outside every folder.
+  const workingProjects =
+    folderGroups === null
+      ? null
+      : groupSidebarThreadsByProject(folderGroups, workingThreads, () => false);
+  const workingProjectByThreadKey = new Map(
+    workingProjects?.flatMap((project) =>
+      project.threads.map((thread) => [threadShellKey(thread), project.group] as const),
+    ),
+  );
   const shelves = deriveThreadListShelves({
-    workingThreads,
+    workingThreads:
+      workingProjects === null
+        ? workingThreads
+        : [
+            ...workingThreads.filter(
+              (thread) => !workingProjectByThreadKey.has(threadShellKey(thread)),
+            ),
+            ...workingProjects.flatMap((project) => project.threads),
+          ],
     snoozedThreads,
     settledThreads,
     workingShelfExpanded,
@@ -636,10 +657,18 @@ function useSidebarThreads(input: {
     visibleSnoozedThreads,
     visibleWorkingThreads,
   } = shelves;
+  const workingThreadsByProjectKey = new Map(
+    workingProjects?.map((project) => [project.group.projectKey, project.threads] as const),
+  );
   const projectFolders =
     folderGroups === null
       ? null
-      : groupSidebarThreadsByProject(folderGroups, activeThreads, keepEmpty).map((folder) => {
+      : groupSidebarThreadsByProject(
+          folderGroups,
+          activeThreads,
+          // A folder whose threads are all working stays, so it can point at them.
+          (group) => keepEmpty(group) || workingThreadsByProjectKey.has(group.projectKey),
+        ).map((folder) => {
           const collapsed = !resolveProjectExpanded(
             projectExpandedById,
             sidebarFolderExpansionKeys(folder.group),
@@ -661,6 +690,8 @@ function useSidebarThreads(input: {
                 ],
             hiddenThreads: listsAll ? EMPTY_THREADS : hidden,
             canShowLess: showAll && hidden.length > 0,
+            workingThreads:
+              workingThreadsByProjectKey.get(folder.group.projectKey) ?? EMPTY_THREADS,
           };
         });
   const orderedThreads = [
@@ -713,6 +744,8 @@ function useSidebarThreads(input: {
     workingShelfExpanded,
     toggleWorkingShelf: () => setWorkingShelfExpanded((value) => !value),
     projectFolders,
+    workingProjectByThreadKey,
+    expandWorkingShelf: () => setWorkingShelfExpanded(true),
     toggleProjectFolder: (group: SidebarProjectSnapshot) => {
       const keys = sidebarFolderExpansionKeys(group);
       setProjectExpanded(keys, !resolveProjectExpanded(projectExpandedById, keys));
@@ -792,7 +825,9 @@ function partitionSidebarThreads(input: SidebarThreadPartitionInput) {
                 ? "pinned"
                 : optimisticDrop.section === "settled"
                   ? "settled"
-                  : workingShelfEnabled && !grouped.group && isThreadWorking(projected)
+                  : workingShelfEnabled &&
+                      (sortActiveBySend || !grouped.group) &&
+                      isThreadWorking(projected)
                     ? "working"
                     : "active";
             return {
@@ -1105,6 +1140,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     (settings) => settings.sidebarProjectSortOrder === "manual",
   );
   const folderRowsMultiline = useClientSettings((settings) => settings.boringSidebarMultilineRows);
+  const workingAtFolderEnd = useClientSettings((settings) => settings.boringSidebarWorkingAtEnd);
   const groupTintEnabled = useClientSettings((settings) => settings.sidebarThreadGroupTint);
   const storedRowLayout = useClientSettings((settings) => settings.sidebarRowLayout);
   const newThreadContext = useHandleNewThread();
@@ -1476,6 +1512,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     workingShelfExpanded,
     toggleWorkingShelf,
     projectFolders,
+    workingProjectByThreadKey,
+    expandWorkingShelf,
     toggleProjectFolder,
     toggleProjectFolderShowAll,
     renderedSettledThreads,
@@ -1514,7 +1552,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       sections: [
         ["pinned", pinnedThreads],
         ["active", projectFolders === null ? activeThreads : []],
-        ["working", workingShelfExpanded ? visibleWorkingThreads : []],
+        ["working", projectFolders === null && workingShelfExpanded ? visibleWorkingThreads : []],
         ["snoozed", snoozedShelfExpanded ? visibleSnoozedThreads : []],
         ["settled", settledShelfExpanded ? renderedSettledThreads : []],
       ],
@@ -1870,6 +1908,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     doc.addEventListener("pointerdown", disarm, true);
   };
   const handleThreadClickStable = useStableCallback(handleThreadClick);
+  const revealWorkingProject = useStableCallback(
+    (group: SidebarProjectSnapshot, from: HTMLElement) => {
+      // Commit the expanded shelf first, so its project label exists to scroll to.
+      flushSync(expandWorkingShelf);
+      scrollToWorkingProject(group.projectKey, from);
+    },
+  );
 
   // Snapshot navigation before partition mutation; background parks use a null plan.
   const planForwardNavigation = (
@@ -2573,9 +2618,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     projectFolders
       ?.map(
         (folder) =>
-          `${folder.group.projectKey}:${folder.canShowLess}:${folder.threads.map(threadShellKey).join(",")}`,
+          `${folder.group.projectKey}:${folder.canShowLess}:${!folder.collapsed && folder.workingThreads.length > 0}:${folder.threads.map(threadShellKey).join(",")}`,
       )
       .join("\n") ?? "",
+    [...workingProjectByThreadKey.values()].map((project) => project.projectKey).join(","),
     draftIds.join("\n"),
   ].join("\0");
   const listMotionAnimate = dragState === null && sidebarListItems.length + draftIds.length > 0;
@@ -4070,6 +4116,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       section: SidebarSection,
                       // The tree row of the project folder this row sits in.
                       folderRow?: string,
+                      // Ends its folder's or Working project's connector line.
+                      lastUnderHeading = false,
                     ) => {
                       const threadKey = scopedThreadKey(
                         scopeThreadRef(thread.environmentId, thread.id),
@@ -4077,9 +4125,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       const isCard =
                         section === "active" || section === "pinned" || section === "working";
                       const outline = outlines.get(threadKey);
+                      // A project label heads boring mode's Working rows, so they drop the project like folder rows.
                       const rowVariant = outline
                         ? "outline"
-                        : folderRow
+                        : folderRow ||
+                            (section === "working" && workingProjectByThreadKey.has(threadKey))
                           ? folderRowsMultiline
                             ? "folder-multiline"
                             : "folder"
@@ -4099,7 +4149,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                           thread={thread}
                           variant={rowVariant}
                           lastInGroup={
-                            outline?.collapsed === true || outline?.members.at(-1) === thread
+                            outline
+                              ? outline.collapsed === true || outline.members.at(-1) === thread
+                              : lastUnderHeading
                           }
                           followsGroupDrag={outline !== undefined && outline === draggedOutline}
                           dragInGroup={
@@ -4212,6 +4264,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         onFileDropDraft={handleFileDrop}
                       />,
                     ];
+                    // Each project's run of Working rows opens with its label.
+                    let labelledWorkingProject: SidebarProjectSnapshot | undefined;
+                    const lastWorkingRowByProject = new Map<SidebarProjectSnapshot, string>();
+                    for (const item of sidebarListItems) {
+                      if (item.kind !== "thread" || item.section !== "working" || item.hidden)
+                        continue;
+                      const project = workingProjectByThreadKey.get(item.key);
+                      if (project) lastWorkingRowByProject.set(project, item.key);
+                    }
+                    const lastWorkingRows = new Set(lastWorkingRowByProject.values());
                     for (const item of sidebarListItems) {
                       if (item.kind === "group") {
                         const outline = groupOutlines.get(item.key);
@@ -4300,8 +4362,26 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       if (item.kind === "thread") {
                         // Folders draw active rows in their own place below.
                         if (projectFolders !== null && item.section === "active") continue;
+                        if (item.section === "working") {
+                          const project = workingProjectByThreadKey.get(item.key);
+                          if (project && project !== labelledWorkingProject)
+                            items.push(
+                              <SidebarWorkingProjectLabel
+                                key={`working-project:${project.projectKey}`}
+                                group={project}
+                              />,
+                            );
+                          labelledWorkingProject = project;
+                        }
                         if (!item.hidden)
-                          items.push(renderThreadRow(threadByKey.get(item.key)!, item.section));
+                          items.push(
+                            renderThreadRow(
+                              threadByKey.get(item.key)!,
+                              item.section,
+                              undefined,
+                              lastWorkingRows.has(item.key),
+                            ),
+                          );
                         continue;
                       }
                       if (projectFolders !== null && item.marker === "active-placeholder") {
@@ -4314,6 +4394,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               group={folder.group}
                               collapsed={folder.collapsed}
                               hiddenThreads={folder.hiddenThreads}
+                              workingThreads={folder.workingThreads}
+                              onRevealWorking={revealWorkingProject}
+                              onOpenThread={navigateToThread}
                               onDragProject={manualProjectOrder ? setDraggedProjectKey : undefined}
                               draggedProject={draggedProject}
                               onDropProject={dropProject}
@@ -4322,9 +4405,33 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               onContextMenu={handleProjectFolderContextMenu}
                             />,
                           );
-                          for (const thread of folder.threads) {
-                            items.push(renderThreadRow(thread, "active", folderRow));
-                          }
+                          const workingIndicator =
+                            !folder.collapsed && folder.workingThreads.length > 0 ? (
+                              <SidebarFolderWorkingIndicator
+                                key={`project-folder-working:${folder.group.projectKey}`}
+                                group={folder.group}
+                                threads={folder.workingThreads}
+                                folderRow={folderRow}
+                                atEnd={workingAtFolderEnd}
+                                railContinues={folder.threads.length > 0}
+                                onReveal={revealWorkingProject}
+                                onOpenThread={navigateToThread}
+                              />
+                            ) : null;
+                          // Sent threads lead their folder, so by default this takes the place of the one that started working.
+                          if (workingIndicator && !workingAtFolderEnd) items.push(workingIndicator);
+                          folder.threads.forEach((thread, index) => {
+                            items.push(
+                              renderThreadRow(
+                                thread,
+                                "active",
+                                folderRow,
+                                index === folder.threads.length - 1 &&
+                                  !(workingIndicator && workingAtFolderEnd),
+                              ),
+                            );
+                          });
+                          if (workingIndicator && workingAtFolderEnd) items.push(workingIndicator);
                           if (showMore || folder.canShowLess) {
                             items.push(
                               <li
