@@ -14252,6 +14252,26 @@
       }
     ]
   ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Worked on a mini ", ["count"], " time"],
+        "other": ["Worked on a mini ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to work on a mini ", ["count"], " time"],
+        "other": ["Tried to work on a mini ", ["count"], " times"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

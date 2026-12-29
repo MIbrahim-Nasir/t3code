@@ -14342,6 +14342,26 @@
       }
     ]
   ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Arbetade med en mini ", ["count"], " gång"],
+        "other": ["Arbetade med en mini ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte arbeta med en mini ", ["count"], " gång"],
+        "other": ["Försökte arbeta med en mini ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

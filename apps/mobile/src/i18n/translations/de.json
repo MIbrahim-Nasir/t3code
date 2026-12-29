@@ -14526,6 +14526,26 @@
       }
     ]
   ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "-mal an einem Mini gearbeitet"],
+        "other": [["count"], "-mal an einem Mini gearbeitet"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "-mal versucht, an einem Mini zu arbeiten"],
+        "other": [["count"], "-mal versucht, an einem Mini zu arbeiten"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",

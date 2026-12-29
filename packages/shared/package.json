@@ -706,6 +706,14 @@
       "types": "./src/mcpApp.ts",
       "import": "./src/mcpApp.ts"
     },
+    "./mcpAppHostApi": {
+      "types": "./src/mcpAppHostApi.ts",
+      "import": "./src/mcpAppHostApi.ts"
+    },
+    "./threadWidgetGuide": {
+      "types": "./src/threadWidgetGuide.ts",
+      "import": "./src/threadWidgetGuide.ts"
+    },
     "./atomicWrite": {
       "types": "./src/atomicWrite.ts",
       "import": "./src/atomicWrite.ts"

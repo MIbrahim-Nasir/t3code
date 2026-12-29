@@ -10207,6 +10207,23 @@
   "516ba3b741c07f77": "Nieprawidłowe dane wejściowe uruchomienia terminala",
   "49413c094f376c9d": "To środowisko nie mogło zgłosić użycia.",
   "78a3c5c5e2ef4710": "To połączenie nie może zmieniać wątków ani projektów.",
+  "18b7bcde57b92750": "Otwórz",
+  "39fdb30d568baada": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " nowe powiadomienia"],
+        "many": [["count"], " nowych powiadomień"],
+        "one": "1 nowe powiadomienie",
+        "other": [["count"], " nowego powiadomienia"]
+      }
+    ]
+  ],
+  "3d04bd0577528335": "Otwórz obok czatu",
+  "4b08de7b9b103366": "Otwórz nad czatem",
+  "c2d3197aa4eff61e": "Wyskakujące powiadomienia",
+  "6ee78e8513164c17": ["Otwórz ", ["widget"]],
   "6299380f954608f7": "Nie udało się dotrzeć do tego środowiska. Spróbuj ponownie.",
   "697606d455431465": "Ten link logowania jest niekompletny",
   "f3232d0fa98c4014": "Zamknij tę stronę i rozpocznij logowanie ponownie ze swojego agenta.",
@@ -11411,6 +11428,26 @@
   "49414ffb9aed57ab": "Usuń z kolejki",
   "de5c52c3f47ff209": "Wysłane przez T3 Code",
   "ded43a280aed9f20": "Otwórz wątek",
+  "aed763efb0a6d555": "Nowy wątek",
+  "daec5cfbae70e27f": "Wysyłaj wiadomości do",
+  "21a392236b8f4581": "Ten wątek",
+  "a05383bacebdee2b": "Mini",
+  "e85dfd19a7c2a67b": "Przypnij jako mini",
+  "b70080033bf328ae": "Odepnij mini",
+  "3c1b66a2c683daa3": "Wyślij",
+  "2518c2427aeb1211": ["Agent ", ["name"]],
+  "89d23166ab02ad9a": "Nic nowego. Otwórz mini, aby zobaczyć więcej.",
+  "d3a4d22effca34c5": "Działaj po zamknięciu",
+  "1f17231c10b5f1e0": [["title"], " nie jest już przypięte do tego wątku"],
+  "45a3f793a357fbe9": "Otwórz mini, aby to zrobić.",
+  "02acaf45b2ede070": ["Oznacz ", ["title"], " jako gotowe"],
+  "d7aa46775702ba07": "Oznacz jako gotowe",
+  "8f4518fc40bd4111": "Zamknij kartę",
+  "7cc260ab46c4c2f7": "Powiązany wątek już nie istnieje. Wybierz inny.",
+  "cd95fa8d448cef0a": "Nie udało się wysłać wiadomości.",
+  "8d7d16f063f2ae28": "Ten wątek nie został jeszcze wczytany.",
+  "385825ddfbbfa039": "Nie udało się utworzyć wątku.",
+  "2883f5e9cd57b00a": "Nie udało się powiązać wątku.",
   "7635dd64bbbe10ec": "Otwórz automatyzację",
   "6f0e108a57a89d78": "Pull requesty niedostępne",
   "41a63028636d3638": "Zaktualizuj serwer T3 Code tego środowiska, aby przeglądać pull requesty.",
@@ -12026,6 +12063,10 @@
   "f6d3932712b66fe8": [["label"], ", wywołanie narzędzia nie powiodło się"],
   "e294915783acc627": "Wywołanie narzędzia nie powiodło się",
   "8ecb601325fea12b": ["Otwórz ", ["title"]],
+  "f6b2df2e65c7bf7d": "Wybierz wątek",
+  "fef051593034f091": ["Wątek: ", ["title"]],
+  "3a25b4630bdb7128": "Nie utworzono wątku",
+  "120eb06b162f0b8e": "Ten wątek",
   "bbe34284050132a0": "Otwórz utworzony wątek",
   "8fb2556815ae2a75": "Otwórz wątek subagenta",
   "d75cf9ecf4f0be12": [
@@ -20301,6 +20342,8 @@
   "1a1bbef01a4c2aaf": "Miejsce docelowe",
   "5c4e7c23312b0d86": "Wątek docelowy",
   "8b479a8cc85ec5d8": "Szukaj w wątkach",
+  "874fde7243fa745e": [{ "i": 1, "v": "v" }, " pracuje"],
+  "a33da849f835c4d6": [{ "i": 1, "v": "v" }, " czeka na twoją odpowiedź"],
   "93b04434101c9bf1": "Szukaj we wszystkich wątkach...",
   "541e21fa1e96b792": "Zaplanowane zadanie jest niekompletne",
   "e27927a14d0cbb8a": "Dodaj tytuł, prompt, projekt i model.",
@@ -22219,6 +22262,9 @@
   "8244be81de37ed4b": ["Eksportuj ", ["label"]],
   "e49961fa6e1aa29c": ["Usuń motywy z ", ["collectionLabel"]],
   "17c9ab9aeaeaba26": ["Usuń ", ["label"]],
+  "45f53717d3314a79": ["Wiadomość do ", ["widget"]],
+  "3c1990a03b52d5cf": ["Zapytaj o ", ["widget"]],
+  "afdb7407044d7a89": ["Zapytaj o ", ["item"]],
   "e150e5d592b88663": "Usuń motywy",
   "26e72b087b08e2e9": "Usuń motyw",
   "f1e050b52ceeca5b": "Użyj pierwszych wariantów dla trybu jasnego i ciemnego",
@@ -25398,6 +25444,30 @@
         "many": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"],
         "one": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " raz"],
         "other": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Praca nad mini: ", ["count"], " razy"],
+        "many": ["Praca nad mini: ", ["count"], " razy"],
+        "one": ["Praca nad mini: ", ["count"], " raz"],
+        "other": ["Praca nad mini: ", ["count"], " razu"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próba pracy nad mini: ", ["count"], " razy"],
+        "many": ["Próba pracy nad mini: ", ["count"], " razy"],
+        "one": ["Próba pracy nad mini: ", ["count"], " raz"],
+        "other": ["Próba pracy nad mini: ", ["count"], " razu"]
       }
     ]
   ],

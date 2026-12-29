@@ -9185,6 +9185,14 @@
   "516ba3b741c07f77": "Ogiltig indata för terminalstart",
   "49413c094f376c9d": "Den här miljön kunde inte rapportera användning.",
   "78a3c5c5e2ef4710": "Den här anslutningen kan inte ändra trådar eller projekt.",
+  "18b7bcde57b92750": "Öppna",
+  "39fdb30d568baada": [
+    ["count", "plural", { "one": "1 ny avisering", "other": [["count"], " nya aviseringar"] }]
+  ],
+  "3d04bd0577528335": "Öppna bredvid chatten",
+  "4b08de7b9b103366": "Öppna över chatten",
+  "c2d3197aa4eff61e": "Popup-aviseringar",
+  "6ee78e8513164c17": ["Öppna ", ["widget"]],
   "6299380f954608f7": "Kunde inte nå den här miljön. Försök igen.",
   "697606d455431465": "Den här inloggningslänken är ofullständig",
   "f3232d0fa98c4014": "Stäng den här sidan och starta inloggningen igen från din agent.",
@@ -10362,6 +10370,26 @@
   "49414ffb9aed57ab": "Ta bort från kön",
   "de5c52c3f47ff209": "Skickat av T3 Code",
   "ded43a280aed9f20": "Öppna tråd",
+  "aed763efb0a6d555": "Ny tråd",
+  "daec5cfbae70e27f": "Skicka meddelanden till",
+  "21a392236b8f4581": "Den här tråden",
+  "a05383bacebdee2b": "Minis",
+  "e85dfd19a7c2a67b": "Fäst som mini",
+  "b70080033bf328ae": "Lossa mini",
+  "3c1b66a2c683daa3": "Skicka",
+  "2518c2427aeb1211": [["name"], "-agent"],
+  "89d23166ab02ad9a": "Inget nytt. Öppna minin för att se mer.",
+  "d3a4d22effca34c5": "Fortsätt köra när den är stängd",
+  "1f17231c10b5f1e0": [["title"], " är inte längre fäst i den här tråden"],
+  "45a3f793a357fbe9": "Öppna minin för att göra detta.",
+  "02acaf45b2ede070": ["Markera ", ["title"], " som klar"],
+  "d7aa46775702ba07": "Markera som klar",
+  "8f4518fc40bd4111": "Stäng flik",
+  "7cc260ab46c4c2f7": "Den länkade tråden finns inte längre. Välj en annan.",
+  "cd95fa8d448cef0a": "Kunde inte skicka meddelandet.",
+  "8d7d16f063f2ae28": "Den här tråden har inte lästs in än.",
+  "385825ddfbbfa039": "Kunde inte skapa tråden.",
+  "2883f5e9cd57b00a": "Kunde inte länka tråden.",
   "7635dd64bbbe10ec": "Öppna automatisering",
   "6f0e108a57a89d78": "Pull requests är inte tillgängliga",
   "41a63028636d3638": "Uppdatera den här miljöns T3 Code-server för att bläddra bland pull requests.",
@@ -10969,6 +10997,10 @@
   "f6d3932712b66fe8": [["label"], ", verktygsanropet misslyckades"],
   "e294915783acc627": "Verktygsanropet misslyckades",
   "8ecb601325fea12b": ["Öppna ", ["title"]],
+  "f6b2df2e65c7bf7d": "Välj en tråd",
+  "fef051593034f091": ["Tråd: ", ["title"]],
+  "3a25b4630bdb7128": "Ingen tråd skapades",
+  "120eb06b162f0b8e": "Den här tråden",
   "bbe34284050132a0": "Öppna skapad tråd",
   "8fb2556815ae2a75": "Öppna subagenttråd",
   "d75cf9ecf4f0be12": [
@@ -18712,6 +18744,8 @@
   "1a1bbef01a4c2aaf": "Mål",
   "5c4e7c23312b0d86": "Måltråd",
   "8b479a8cc85ec5d8": "Sök trådar",
+  "874fde7243fa745e": [{ "i": 1, "v": "v" }, " arbetar"],
+  "a33da849f835c4d6": [{ "i": 1, "v": "v" }, " behöver ditt svar"],
   "93b04434101c9bf1": "Sök bland alla trådar...",
   "541e21fa1e96b792": "Den schemalagda uppgiften är ofullständig",
   "e27927a14d0cbb8a": "Lägg till en titel, prompt, ett projekt och en modell.",
@@ -20578,6 +20612,9 @@
   "8244be81de37ed4b": ["Exportera ", ["label"]],
   "e49961fa6e1aa29c": ["Ta bort teman från ", ["collectionLabel"]],
   "17c9ab9aeaeaba26": ["Ta bort ", ["label"]],
+  "45f53717d3314a79": ["Meddelande till ", ["widget"]],
+  "3c1990a03b52d5cf": ["Fråga om ", ["widget"]],
+  "afdb7407044d7a89": ["Fråga om ", ["item"]],
   "e150e5d592b88663": "Ta bort teman",
   "26e72b087b08e2e9": "Ta bort tema",
   "f1e050b52ceeca5b": "Använd de första varianterna för ljust och mörkt",
@@ -23532,6 +23569,26 @@
       {
         "one": ["Försökte lista hemskärmswidgetar ", ["count"], " gång"],
         "other": ["Försökte lista hemskärmswidgetar ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Arbetade med en mini ", ["count"], " gång"],
+        "other": ["Arbetade med en mini ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte arbeta med en mini ", ["count"], " gång"],
+        "other": ["Försökte arbeta med en mini ", ["count"], " gånger"]
       }
     ]
   ],

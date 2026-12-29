@@ -9323,6 +9323,18 @@
   "516ba3b741c07f77": "Ungültige Eingabe zum Starten des Terminals",
   "49413c094f376c9d": "Diese Umgebung konnte keine Nutzung melden.",
   "78a3c5c5e2ef4710": "Diese Verbindung kann keine Threads oder Projekte ändern.",
+  "18b7bcde57b92750": "Öffnen",
+  "39fdb30d568baada": [
+    [
+      "count",
+      "plural",
+      { "one": "1 neue Benachrichtigung", "other": [["count"], " neue Benachrichtigungen"] }
+    ]
+  ],
+  "3d04bd0577528335": "Neben dem Chat öffnen",
+  "4b08de7b9b103366": "Über dem Chat öffnen",
+  "c2d3197aa4eff61e": "Pop-up-Benachrichtigungen",
+  "6ee78e8513164c17": [["widget"], " öffnen"],
   "6299380f954608f7": "Diese Umgebung ist nicht erreichbar. Versuche es erneut.",
   "697606d455431465": "Dieser Anmeldelink ist unvollständig",
   "f3232d0fa98c4014": "Schließe diese Seite und starte die Anmeldung erneut über deinen Agenten.",
@@ -10513,6 +10525,26 @@
   "49414ffb9aed57ab": "Aus der Warteschlange entfernen",
   "de5c52c3f47ff209": "Von T3 Code gesendet",
   "ded43a280aed9f20": "Thread öffnen",
+  "aed763efb0a6d555": "Neuer Thread",
+  "daec5cfbae70e27f": "Nachrichten senden an",
+  "21a392236b8f4581": "Dieser Thread",
+  "a05383bacebdee2b": "Minis",
+  "e85dfd19a7c2a67b": "Als Mini anheften",
+  "b70080033bf328ae": "Mini loslösen",
+  "3c1b66a2c683daa3": "Senden",
+  "2518c2427aeb1211": [["name"], "-Agent"],
+  "89d23166ab02ad9a": "Nichts Neues. Öffne das Mini, um mehr zu sehen.",
+  "d3a4d22effca34c5": "Geschlossen weiterlaufen lassen",
+  "1f17231c10b5f1e0": [["title"], " ist nicht mehr an diesen Thread angeheftet"],
+  "45a3f793a357fbe9": "Öffne dafür das Mini.",
+  "02acaf45b2ede070": [["title"], " als erledigt markieren"],
+  "d7aa46775702ba07": "Als erledigt markieren",
+  "8f4518fc40bd4111": "Tab schließen",
+  "7cc260ab46c4c2f7": "Der verknüpfte Thread existiert nicht mehr. Wähle einen anderen.",
+  "cd95fa8d448cef0a": "Die Nachricht konnte nicht gesendet werden.",
+  "8d7d16f063f2ae28": "Dieser Thread ist noch nicht geladen.",
+  "385825ddfbbfa039": "Der Thread konnte nicht erstellt werden.",
+  "2883f5e9cd57b00a": "Der Thread konnte nicht verknüpft werden.",
   "7635dd64bbbe10ec": "Automatisierung öffnen",
   "6f0e108a57a89d78": "Pull Requests nicht verfügbar",
   "41a63028636d3638": "Aktualisiere den T3-Code-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
@@ -11143,6 +11175,10 @@
   "f6d3932712b66fe8": [["label"], ", Tool-Aufruf fehlgeschlagen"],
   "e294915783acc627": "Tool-Aufruf fehlgeschlagen",
   "8ecb601325fea12b": [["title"], " öffnen"],
+  "f6b2df2e65c7bf7d": "Thread wählen",
+  "fef051593034f091": ["Thread: ", ["title"]],
+  "3a25b4630bdb7128": "Kein Thread erstellt",
+  "120eb06b162f0b8e": "Dieser Thread",
   "bbe34284050132a0": "Erstellten Thread öffnen",
   "8fb2556815ae2a75": "Subagenten-Thread öffnen",
   "d75cf9ecf4f0be12": [
@@ -18892,6 +18928,8 @@
   "1a1bbef01a4c2aaf": "Ziel",
   "5c4e7c23312b0d86": "Ziel-Thread",
   "8b479a8cc85ec5d8": "Threads durchsuchen",
+  "874fde7243fa745e": [{ "i": 1, "v": "v" }, " arbeitet"],
+  "a33da849f835c4d6": [{ "i": 1, "v": "v" }, " braucht deine Antwort"],
   "93b04434101c9bf1": "Alle Threads durchsuchen...",
   "541e21fa1e96b792": "Geplante Aufgabe ist unvollständig",
   "e27927a14d0cbb8a": "Füge einen Titel, einen Prompt, ein Projekt und ein Modell hinzu.",
@@ -20761,6 +20799,9 @@
   "8244be81de37ed4b": [["label"], " exportieren"],
   "e49961fa6e1aa29c": ["Designs aus ", ["collectionLabel"], " entfernen"],
   "17c9ab9aeaeaba26": [["label"], " entfernen"],
+  "45f53717d3314a79": ["Nachricht für ", ["widget"]],
+  "3c1990a03b52d5cf": ["Frag zu ", ["widget"]],
+  "afdb7407044d7a89": ["Frag zu ", ["item"]],
   "e150e5d592b88663": "Designs entfernen",
   "26e72b087b08e2e9": "Design entfernen",
   "f1e050b52ceeca5b": "Die ersten Varianten für hell und dunkel verwenden",
@@ -23770,6 +23811,26 @@
       {
         "one": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"],
         "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "-mal an einem Mini gearbeitet"],
+        "other": [["count"], "-mal an einem Mini gearbeitet"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], "-mal versucht, an einem Mini zu arbeiten"],
+        "other": [["count"], "-mal versucht, an einem Mini zu arbeiten"]
       }
     ]
   ],

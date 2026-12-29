@@ -60,6 +60,7 @@ import { useLogicalProjectEnvironments } from "../hooks/useLogicalProjectEnviron
 import { useStableCallback } from "../hooks/useStableCallback";
 import { useProjectScriptEditing } from "./chat/useProjectScriptEditing";
 import { RightPanelSurfaceContent } from "./chat/RightPanelSurfaceContent";
+import { WidgetLayer } from "../widgets/WidgetLayer";
 import {
   filterNonRolledBackSubagentShells,
   hasAnyThreadSubagents,
@@ -2359,6 +2360,12 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const sendAppMessageStable = useStableCallback(sendAppMessage);
+  const draftAppMessageStable = useStableCallback((text: string) => {
+    const inserted =
+      composerRef.current?.insertTextAtEnd(text, { ensureLeadingBoundary: true }) === true;
+    if (inserted) scheduleComposerFocusStable();
+    return inserted;
+  });
   const queuedRunsControlRef = useRef<QueuedRunsControlHandle>(null);
   const steerNextQueuedMessage = (repeat = false) =>
     routeKind !== "draft" && queuedRunsControlRef.current?.steerNext(repeat) === true;
@@ -4955,6 +4962,13 @@ export default function ChatView(props: ChatViewProps) {
         onConfirm={onConfirmRevertStable}
       />
       {embedded ? null : <LinkPullRequestDialogHost />}
+      {embedded || !isServerThread ? null : (
+        <WidgetLayer
+          key={routeThreadKey}
+          threadRef={routeThreadRef}
+          onDraftMessage={draftAppMessageStable}
+        />
+      )}
       {embedded || backgroundThread || poppedOut ? null : (
         <ThreadHandoffFollower shell={activeThreadShell} />
       )}

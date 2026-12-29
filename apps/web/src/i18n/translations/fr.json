@@ -9291,6 +9291,18 @@
   "516ba3b741c07f77": "Paramètres de lancement du terminal non valides",
   "49413c094f376c9d": "Cet environnement n’a pas pu signaler son utilisation.",
   "78a3c5c5e2ef4710": "Cette connexion ne peut pas modifier les fils ni les projets.",
+  "18b7bcde57b92750": "Ouvrir",
+  "39fdb30d568baada": [
+    [
+      "count",
+      "plural",
+      { "one": "1 nouvelle notification", "other": [["count"], " nouvelles notifications"] }
+    ]
+  ],
+  "3d04bd0577528335": "Ouvrir à côté du chat",
+  "4b08de7b9b103366": "Ouvrir par-dessus le chat",
+  "c2d3197aa4eff61e": "Notifications contextuelles",
+  "6ee78e8513164c17": ["Ouvrir ", ["widget"]],
   "6299380f954608f7": "Impossible de joindre cet environnement. Réessayez.",
   "697606d455431465": "Ce lien de connexion est incomplet",
   "f3232d0fa98c4014": "Fermez cette page et relancez la connexion depuis votre agent.",
@@ -10474,6 +10486,26 @@
   "49414ffb9aed57ab": "Retirer de la file d’attente",
   "de5c52c3f47ff209": "Envoyé par T3 Code",
   "ded43a280aed9f20": "Ouvrir le fil",
+  "aed763efb0a6d555": "Nouveau fil",
+  "daec5cfbae70e27f": "Envoyer les messages à",
+  "21a392236b8f4581": "Ce fil",
+  "a05383bacebdee2b": "Minis",
+  "e85dfd19a7c2a67b": "Épingler comme mini",
+  "b70080033bf328ae": "Désépingler le mini",
+  "3c1b66a2c683daa3": "Envoyer",
+  "2518c2427aeb1211": ["Agent ", ["name"]],
+  "89d23166ab02ad9a": "Rien de nouveau. Ouvrez le mini pour en voir plus.",
+  "d3a4d22effca34c5": "Continuer après la fermeture",
+  "1f17231c10b5f1e0": [["title"], " n’est plus épinglé à ce fil"],
+  "45a3f793a357fbe9": "Ouvrez le mini pour faire cela.",
+  "02acaf45b2ede070": ["Marquer ", ["title"], " comme terminé"],
+  "d7aa46775702ba07": "Marquer comme terminé",
+  "8f4518fc40bd4111": "Fermer l’onglet",
+  "7cc260ab46c4c2f7": "Le fil associé n’existe plus. Choisissez-en un autre.",
+  "cd95fa8d448cef0a": "Impossible d’envoyer le message.",
+  "8d7d16f063f2ae28": "Ce fil n’est pas encore chargé.",
+  "385825ddfbbfa039": "Impossible de créer le fil.",
+  "2883f5e9cd57b00a": "Impossible d’associer le fil.",
   "7635dd64bbbe10ec": "Ouvrir l’automatisation",
   "6f0e108a57a89d78": "Pull requests indisponibles",
   "41a63028636d3638": "Mettez à jour le serveur T3 Code de cet environnement pour parcourir les pull requests.",
@@ -11081,6 +11113,10 @@
   "f6d3932712b66fe8": [["label"], ", échec de l’appel d’outil"],
   "e294915783acc627": "Échec de l’appel d’outil",
   "8ecb601325fea12b": ["Ouvrir ", ["title"]],
+  "f6b2df2e65c7bf7d": "Choisir un fil",
+  "fef051593034f091": ["Fil : ", ["title"]],
+  "3a25b4630bdb7128": "Aucun fil créé",
+  "120eb06b162f0b8e": "Ce fil",
   "bbe34284050132a0": "Ouvrir le fil créé",
   "8fb2556815ae2a75": "Ouvrir le fil du sous-agent",
   "d75cf9ecf4f0be12": [
@@ -18922,6 +18958,8 @@
   "1a1bbef01a4c2aaf": "Destination",
   "5c4e7c23312b0d86": "Fil de destination",
   "8b479a8cc85ec5d8": "Rechercher des fils",
+  "874fde7243fa745e": [{ "i": 1, "v": "v" }, " est en cours"],
+  "a33da849f835c4d6": [{ "i": 1, "v": "v" }, " attend votre réponse"],
   "93b04434101c9bf1": "Rechercher dans tous les fils...",
   "541e21fa1e96b792": "La tâche planifiée est incomplète",
   "e27927a14d0cbb8a": "Ajoutez un titre, un prompt, un projet et un modèle.",
@@ -20797,6 +20835,9 @@
   "8244be81de37ed4b": ["Exporter ", ["label"]],
   "e49961fa6e1aa29c": ["Supprimer des thèmes de ", ["collectionLabel"]],
   "17c9ab9aeaeaba26": ["Supprimer ", ["label"]],
+  "45f53717d3314a79": ["Message pour ", ["widget"]],
+  "3c1990a03b52d5cf": ["Posez une question sur ", ["widget"]],
+  "afdb7407044d7a89": ["Posez une question sur ", ["item"]],
   "e150e5d592b88663": "Supprimer des thèmes",
   "26e72b087b08e2e9": "Supprimer le thème",
   "f1e050b52ceeca5b": "Utiliser les premières variantes pour le mode clair et le mode sombre",
@@ -23807,6 +23848,26 @@
       {
         "one": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"],
         "other": ["Tentative de lister les widgets de l’écran d’accueil ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["A travaillé sur un mini ", ["count"], " fois"],
+        "other": ["A travaillé sur un mini ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["A essayé de travailler sur un mini ", ["count"], " fois"],
+        "other": ["A essayé de travailler sur un mini ", ["count"], " fois"]
       }
     ]
   ],

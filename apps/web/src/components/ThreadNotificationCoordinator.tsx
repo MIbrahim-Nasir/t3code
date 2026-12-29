@@ -54,6 +54,7 @@ import {
 import { useUiStateStore } from "../uiStateStore";
 import { environmentProjects } from "../state/projects";
 import { primaryEnvironmentIdAtom } from "../state/primaryEnvironment";
+import { isThreadShownByWidget } from "../widgets/widgetThread";
 
 interface NotificationState extends ThreadNotificationObservation {
   readonly raw: OrchestrationV2ThreadShell;
@@ -212,6 +213,13 @@ export function startThreadNotifications(
     const threadRef = { environmentId, threadId: thread.id };
     // A thread watched in its own focused window needs no toast or OS notification.
     if (isThreadPopoutFocused(threadRef)) return;
+    if (
+      kind === "completion" &&
+      active.environmentId === environmentId &&
+      active.threadId !== undefined &&
+      isThreadShownByWidget({ environmentId, threadId: active.threadId }, thread.id)
+    )
+      return;
     if (
       inAppNotificationsEnabled &&
       document.visibilityState === "visible" &&

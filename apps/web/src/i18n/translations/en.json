@@ -9086,6 +9086,14 @@
   "516ba3b741c07f77": "Invalid terminal launch input",
   "49413c094f376c9d": "This environment could not report usage.",
   "78a3c5c5e2ef4710": "This connection cannot change threads or projects.",
+  "18b7bcde57b92750": "Open",
+  "39fdb30d568baada": [
+    ["count", "plural", { "one": "1 new notification", "other": [["count"], " new notifications"] }]
+  ],
+  "3d04bd0577528335": "Open beside chat",
+  "4b08de7b9b103366": "Open over chat",
+  "c2d3197aa4eff61e": "Pop-up notifications",
+  "6ee78e8513164c17": ["Open ", ["widget"]],
   "6299380f954608f7": "Could not reach this environment. Try again.",
   "697606d455431465": "This sign-in link is incomplete",
   "f3232d0fa98c4014": "Close this page and start the sign-in again from your agent.",
@@ -10240,6 +10248,26 @@
   "49414ffb9aed57ab": "Remove from queue",
   "de5c52c3f47ff209": "Sent by T3 Code",
   "ded43a280aed9f20": "Open thread",
+  "aed763efb0a6d555": "New thread",
+  "daec5cfbae70e27f": "Send messages to",
+  "21a392236b8f4581": "This thread",
+  "a05383bacebdee2b": "Minis",
+  "e85dfd19a7c2a67b": "Pin as mini",
+  "b70080033bf328ae": "Unpin mini",
+  "3c1b66a2c683daa3": "Send",
+  "2518c2427aeb1211": [["name"], " agent"],
+  "89d23166ab02ad9a": "Nothing new. Open the mini to see more.",
+  "d3a4d22effca34c5": "Keep running when closed",
+  "1f17231c10b5f1e0": [["title"], " is no longer pinned to this thread"],
+  "45a3f793a357fbe9": "Open the mini to do this.",
+  "02acaf45b2ede070": ["Mark ", ["title"], " as done"],
+  "d7aa46775702ba07": "Mark as done",
+  "8f4518fc40bd4111": "Close tab",
+  "7cc260ab46c4c2f7": "The linked thread is gone. Pick another one.",
+  "cd95fa8d448cef0a": "Could not send the message.",
+  "8d7d16f063f2ae28": "This thread is not loaded yet.",
+  "385825ddfbbfa039": "Could not create the thread.",
+  "2883f5e9cd57b00a": "Could not link the thread.",
   "7635dd64bbbe10ec": "Open automation",
   "6f0e108a57a89d78": "Pull requests unavailable",
   "41a63028636d3638": "Update this environment's T3 Code server to browse pull requests.",
@@ -10843,6 +10871,10 @@
   "f6d3932712b66fe8": [["label"], ", tool call failed"],
   "e294915783acc627": "Tool call failed",
   "8ecb601325fea12b": ["Open ", ["title"]],
+  "f6b2df2e65c7bf7d": "Pick a thread",
+  "fef051593034f091": ["Thread: ", ["title"]],
+  "3a25b4630bdb7128": "No thread created",
+  "120eb06b162f0b8e": "This thread",
   "bbe34284050132a0": "Open created thread",
   "8fb2556815ae2a75": "Open subagent thread",
   "d75cf9ecf4f0be12": [
@@ -18598,6 +18630,8 @@
   "1a1bbef01a4c2aaf": "Destination",
   "5c4e7c23312b0d86": "Destination thread",
   "8b479a8cc85ec5d8": "Search threads",
+  "874fde7243fa745e": [{ "i": 1, "v": "v" }, " is working"],
+  "a33da849f835c4d6": [{ "i": 1, "v": "v" }, " needs your answer"],
   "93b04434101c9bf1": "Search all threads...",
   "541e21fa1e96b792": "Scheduled task is incomplete",
   "e27927a14d0cbb8a": "Add a title, prompt, project, and model.",
@@ -20440,6 +20474,9 @@
   "8244be81de37ed4b": ["Export ", ["label"]],
   "e49961fa6e1aa29c": ["Remove themes from ", ["collectionLabel"]],
   "17c9ab9aeaeaba26": ["Remove ", ["label"]],
+  "45f53717d3314a79": ["Message for ", ["widget"]],
+  "3c1990a03b52d5cf": ["Ask about ", ["widget"]],
+  "afdb7407044d7a89": ["Ask about ", ["item"]],
   "e150e5d592b88663": "Remove themes",
   "26e72b087b08e2e9": "Remove theme",
   "f1e050b52ceeca5b": "Use the first variants for light and dark",
@@ -23391,6 +23428,26 @@
       {
         "one": ["Tried to list Home Screen widgets ", ["count"], " time"],
         "other": ["Tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Worked on a mini ", ["count"], " time"],
+        "other": ["Worked on a mini ", ["count"], " times"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to work on a mini ", ["count"], " time"],
+        "other": ["Tried to work on a mini ", ["count"], " times"]
       }
     ]
   ],

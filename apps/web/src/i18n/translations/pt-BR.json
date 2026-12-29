@@ -9269,6 +9269,18 @@
   "516ba3b741c07f77": "Entrada de inicialização do terminal inválida",
   "49413c094f376c9d": "Este ambiente não conseguiu informar o uso.",
   "78a3c5c5e2ef4710": "Esta conexão não pode alterar threads nem projetos.",
+  "18b7bcde57b92750": "Abrir",
+  "39fdb30d568baada": [
+    [
+      "count",
+      "plural",
+      { "one": "1 nova notificação", "other": [["count"], " novas notificações"] }
+    ]
+  ],
+  "3d04bd0577528335": "Abrir ao lado do chat",
+  "4b08de7b9b103366": "Abrir sobre o chat",
+  "c2d3197aa4eff61e": "Notificações pop-up",
+  "6ee78e8513164c17": ["Abrir ", ["widget"]],
   "6299380f954608f7": "Não foi possível acessar este ambiente. Tente novamente.",
   "697606d455431465": "Este link de login está incompleto",
   "f3232d0fa98c4014": "Feche esta página e inicie o login novamente pelo seu agente.",
@@ -10438,6 +10450,26 @@
   "49414ffb9aed57ab": "Remover da fila",
   "de5c52c3f47ff209": "Enviado pelo T3 Code",
   "ded43a280aed9f20": "Abrir thread",
+  "aed763efb0a6d555": "Nova thread",
+  "daec5cfbae70e27f": "Enviar mensagens para",
+  "21a392236b8f4581": "Esta thread",
+  "a05383bacebdee2b": "Minis",
+  "e85dfd19a7c2a67b": "Fixar como mini",
+  "b70080033bf328ae": "Desafixar mini",
+  "3c1b66a2c683daa3": "Enviar",
+  "2518c2427aeb1211": ["Agente de ", ["name"]],
+  "89d23166ab02ad9a": "Nada de novo. Abra o mini para ver mais.",
+  "d3a4d22effca34c5": "Continuar em execução ao fechar",
+  "1f17231c10b5f1e0": [["title"], " não está mais fixado nesta thread"],
+  "45a3f793a357fbe9": "Abra o mini para fazer isso.",
+  "02acaf45b2ede070": ["Marcar ", ["title"], " como concluído"],
+  "d7aa46775702ba07": "Marcar como concluído",
+  "8f4518fc40bd4111": "Fechar aba",
+  "7cc260ab46c4c2f7": "A thread vinculada não existe mais. Escolha outra.",
+  "cd95fa8d448cef0a": "Não foi possível enviar a mensagem.",
+  "8d7d16f063f2ae28": "Esta thread ainda não foi carregada.",
+  "385825ddfbbfa039": "Não foi possível criar a thread.",
+  "2883f5e9cd57b00a": "Não foi possível vincular a thread.",
   "7635dd64bbbe10ec": "Abrir automação",
   "6f0e108a57a89d78": "Pull requests indisponíveis",
   "41a63028636d3638": "Atualize o servidor do T3 Code deste ambiente para navegar pelos pull requests.",
@@ -11044,6 +11076,10 @@
   "f6d3932712b66fe8": [["label"], ", falha na chamada de ferramenta"],
   "e294915783acc627": "Falha na chamada de ferramenta",
   "8ecb601325fea12b": ["Abrir ", ["title"]],
+  "f6b2df2e65c7bf7d": "Escolha uma thread",
+  "fef051593034f091": ["Thread: ", ["title"]],
+  "3a25b4630bdb7128": "Nenhuma thread criada",
+  "120eb06b162f0b8e": "Esta thread",
   "bbe34284050132a0": "Abrir a thread criada",
   "8fb2556815ae2a75": "Abrir a thread do subagente",
   "d75cf9ecf4f0be12": [
@@ -18852,6 +18888,8 @@
   "1a1bbef01a4c2aaf": "Destino",
   "5c4e7c23312b0d86": "Thread de destino",
   "8b479a8cc85ec5d8": "Pesquisar threads",
+  "874fde7243fa745e": [{ "i": 1, "v": "v" }, " está trabalhando"],
+  "a33da849f835c4d6": [{ "i": 1, "v": "v" }, " precisa da sua resposta"],
   "93b04434101c9bf1": "Pesquisar em todas as threads...",
   "541e21fa1e96b792": "A tarefa agendada está incompleta",
   "e27927a14d0cbb8a": "Adicione um título, um prompt, um projeto e um modelo.",
@@ -20707,6 +20745,9 @@
   "8244be81de37ed4b": ["Exportar ", ["label"]],
   "e49961fa6e1aa29c": ["Remover temas de ", ["collectionLabel"]],
   "17c9ab9aeaeaba26": ["Remover ", ["label"]],
+  "45f53717d3314a79": ["Mensagem para ", ["widget"]],
+  "3c1990a03b52d5cf": ["Pergunte sobre ", ["widget"]],
+  "afdb7407044d7a89": ["Pergunte sobre ", ["item"]],
   "e150e5d592b88663": "Remover temas",
   "26e72b087b08e2e9": "Remover tema",
   "f1e050b52ceeca5b": "Usar as primeiras variantes para claro e escuro",
@@ -23708,6 +23749,26 @@
       {
         "one": ["Tentou listar os widgets da Tela de Início ", ["count"], " vez"],
         "other": ["Tentou listar os widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Trabalhou em um mini ", ["count"], " vez"],
+        "other": ["Trabalhou em um mini ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou trabalhar em um mini ", ["count"], " vez"],
+        "other": ["Tentou trabalhar em um mini ", ["count"], " vezes"]
       }
     ]
   ],

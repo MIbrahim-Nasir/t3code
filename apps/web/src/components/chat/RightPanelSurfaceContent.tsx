@@ -16,6 +16,7 @@ import { lazy, Suspense } from "react";
 import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";
 import { ThreadSubagentsPanel } from "./ThreadSubagentsPanel";
+import { WidgetPanel } from "../../widgets/WidgetPanel";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
 import type { ShortcutMatchContext } from "../../keybindings";
 import { trackRequiredChunkLoad } from "../../lib/chunkReloadGuard";
@@ -257,6 +258,15 @@ export function RightPanelSurfaceContent(props: {
             }}
           />
         </Suspense>
+      );
+    case "widget":
+      return (
+        <WidgetPanel
+          key={surface.id}
+          threadRef={threadRef}
+          surface={surface}
+          onClose={() => onCloseSurface(surface)}
+        />
       );
     case "pull-requests":
       return (

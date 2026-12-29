@@ -14489,6 +14489,26 @@
       }
     ]
   ],
+  "f9aaa94253a73f96": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Trabajó en un mini ", ["count"], " vez"],
+        "other": ["Trabajó en un mini ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "ddd68bc917f0038e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó trabajar en un mini ", ["count"], " vez"],
+        "other": ["Intentó trabajar en un mini ", ["count"], " veces"]
+      }
+    ]
+  ],
   "08021c171417a26b": [
     [
       "count",
